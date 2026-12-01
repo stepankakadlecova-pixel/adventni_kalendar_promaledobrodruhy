@@ -129,6 +129,13 @@
   .knihovna li b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-size:14px}
   .knihovna li em{margin-left:auto;font-style:normal;font-size:13px;font-weight:700;opacity:.7;white-space:nowrap}
   .karta .omal{margin:12px 0 0;font-size:15px;line-height:1.45;background:#FFF4E8;border:2px dashed #F36717;border-radius:14px;padding:10px 12px}
+  #reset[hidden]{display:none}
+  .cookies{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:560px;margin:0 auto;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:14px 16px;font-size:14px;line-height:1.45}
+  .cookies[hidden]{display:none}
+  .cookies p{margin:0 0 10px}
+  .cookies .tl{display:flex;gap:8px;flex-wrap:wrap}
+  .cookies button{font:800 14px Nunito,sans-serif;border:3px solid var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;background:#fff}
+  .cookies button.ano{background:#F36717;color:#fff}
   .toast{position:fixed;left:50%;bottom:max(64px, calc(env(safe-area-inset-bottom) + 56px));transform:translate(-50%,220%);background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:10px 18px;font-weight:800;font-size:16px;transition:transform .35s cubic-bezier(.3,1.4,.5,1);z-index:20;white-space:nowrap}
   .toast.show{transform:translate(-50%,0)}
 
@@ -187,6 +194,20 @@
     .btn{min-height:36px;font-size:13px;padding:0 10px}
   }
 </style>
+<!-- Google Tag Manager (stejný kontejner jako e-shop: GTM-MNNBMG) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  // Consent Mode v2: nothing is stored until the visitor agrees in the cookie bar
+  let souhlasCookies = null; try { souhlasCookies = localStorage.getItem('pmd-cookies'); } catch (e) {}
+  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+  if (souhlasCookies === 'ano') gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MNNBMG');
+  // events for GA4: event name starts with "vesnicka_", parameters vesnicka_den / vesnicka_info. Never an e-mail.
+  function gaEvent(name, params) {
+    try { const p = params || {}; dataLayer.push({ event: name, vesnicka_den: p.den || undefined, vesnicka_info: p.odkud || p.cil || undefined }); } catch (e) {}
+  }
+</script>
 </head>
 <body>
 <div class="uvod" id="uvod" role="status" aria-live="polite">
@@ -217,7 +238,7 @@
 <div class="snow" id="snow" aria-hidden="true"></div>
 
 <div class="topbar">
-  <a class="logo" href="https://www.promaledobrodruhy.cz" aria-label="Pro malé dobrodruhy – e-shop"><img src="logo.jpg" alt="Pro malé dobrodruhy"></a>
+  <a class="logo" href="https://www.promaledobrodruhy.cz/?utm_source=vesnicka&utm_medium=web&utm_campaign=adventni_vesnicka_2026&utm_content=logo" aria-label="Pro malé dobrodruhy – e-shop"><img src="logo.jpg" alt="Pro malé dobrodruhy"></a>
   <div class="right">
     <span class="chip" id="pocet">0 / 24</span>
     <button class="btn zvuk" id="zvuk" type="button" aria-pressed="false" aria-label="Hudba: vypnutá"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9 H8 L13 5 V19 L8 15 H4 Z" fill="#000"/><path class="vlny" d="M16 9 q2.5 3 0 6 M18.5 6.5 q5 5.5 0 11" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round"/><path class="krizek" d="M16 9 L21 15 M21 9 L16 15" stroke="#000" stroke-width="2.4" stroke-linecap="round"/></svg></button>
@@ -230,11 +251,15 @@
   <svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M7 2 L2 7 L7 12 M15 2 L20 7 L15 12 M2 7 H20" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <span class="d">Klikni kamkoli nebo zmáčkni mezerník</span><span class="m">Klepni kamkoli, do stran táhni prstem</span>
 </div>
+<div class="cookies" id="cookies" hidden role="dialog" aria-label="Cookies">
+  <p>🍪 Skřítek by rád věděl, jak se vám ve vesničce líbí. Můžeme použít analytické a marketingové cookies (Google)? <a href="https://www.promaledobrodruhy.cz/souhlas-se-zpracovanim-osobnich-udaju/" target="_blank" rel="noopener">Více informací</a></p>
+  <div class="tl"><button class="ano" type="button" id="cAno">Povolit vše</button><button type="button" id="cNe">Jen nezbytné</button></div>
+</div>
 <div class="brana" id="brana">
   <div class="karta" role="dialog" aria-modal="true" aria-labelledby="bNadpis">
     <img class="sk-mini" src="sk_r0.webp" alt="">
     <h2 id="bNadpis">Vítej v Adventní vesničce!</h2>
-    <p>Zadej svůj e-mail a skřítek tě pustí dál. Pod tímhle e-mailem ti budeme připisovat body a losy do losování o 3 poukazy na nákup. Příště už ho zadávat nemusíš.</p>
+    <p>Zadej svůj e-mail a skřítek tě pustí dál. Pod tímhle e-mailem ti budeme připisovat body a losy do losování o 3 poukazy po 2 000 Kč. Příště už ho zadávat nemusíš.</p>
     <form id="bForm" novalidate>
       <label for="bEmail"><strong>Tvůj e-mail</strong></label>
       <input type="email" id="bEmail" autocomplete="email" required placeholder="např. jana@email.cz">
@@ -269,7 +294,7 @@
     <span class="stitek" id="mStitek"></span>
     <h2 id="mNadpis"></h2>
     <div id="mObsah"></div>
-    <p class="los">Každé otevřené okýnko = 1 los do losování o 3 poukazy na nákup</p>
+    <p class="los">Každé otevřené okýnko = 1 los do losování o 3 poukazy po 2 000 Kč</p>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -451,14 +476,14 @@
     if (TLACITKA[typ]) html += o.soubor
       ? '<a class="akce" href="' + o.soubor + '" target="_blank" rel="noopener" download>' + svgDown + TLACITKA[typ] + '</a>' + (typ === 'omalovanka' ? '<p style="margin-top:12px;font-size:14px;font-weight:700">Vytiskni na A4 a vezmi pastelky!</p>' : '')
       : '<button class="akce" type="button" data-akce="stahnout">' + svgDown + TLACITKA[typ] + '</button>';
-    if (typ === 'body') html += '<p><strong>V dohledné době vám připíšeme ' + o.body.toLocaleString('cs-CZ') + ' bodů.</strong> Body dostanete, jen pokud jste v e-shopu registrovaní pod stejným e-mailem.</p><a class="reg" href="https://www.promaledobrodruhy.cz/registrace/">Ještě nemám účet, chci se registrovat</a>';
+    if (typ === 'body') html += '<p><strong>V dohledné době vám připíšeme ' + o.body.toLocaleString('cs-CZ') + ' bodů.</strong> Body dostanete, jen pokud jste v e-shopu registrovaní pod stejným e-mailem.</p><a class="reg" href="https://www.promaledobrodruhy.cz/registrace/?utm_source=vesnicka&utm_medium=web&utm_campaign=adventni_vesnicka_2026&utm_content=registrace">Ještě nemám účet, chci se registrovat</a>';
     if (typ === 'vyzva') html += '<p><strong>Body vám připíšeme v dohledné době</strong>, pokud jste v e-shopu registrovaní pod stejným e-mailem.</p>';
     if (typ === 'hra') html += '<button class="akce" type="button" data-akce="hra">' + svgPlay + 'Hrát hru</button>';
     if (o.bonus) html += '<p style="margin-top:14px"><a class="reg" href="' + o.bonus + '" target="_blank" rel="noopener" download>Bonus: omalovánka k vytisknutí</a></p>';
     if (h.day === 24 && !hvezdaStrom.classList.contains('na-miste')) html += '<div class="kapitola"><strong>⭐ Poslední úkol:</strong> dojdi se skřítkem až k vánočnímu stromečku a vrať hvězdu na její místo!</div>';
     if (o.losovani) {
       const n = opened.size;
-      html += '<div class="losbox"><strong>Jsi v losování o 3 poukazy na nákup!</strong><br>Tvoje jméno bude v osudí ' + n + '× (' + (n === 1 ? '1 otevřené okýnko' : n + ' otevřených okýnek') + '). Losujeme v neděli 27. 12. a výherce zveřejníme na Instagramu a v e-mailu.</div>';
+      html += '<div class="losbox"><strong>Jsi v losování o 3 poukazy po 2 000 Kč!</strong><br>Máš v osudí ' + n + ' ' + (n === 1 ? 'los' : (n < 5 ? 'losy' : 'losů')) + ' (každé otevřené okýnko = 1 los). Losujeme v neděli 27. 12. tři výherce, každý může vyhrát jen jednou. Výherce zveřejníme na Instagramu a napíšeme jim e-mailem.</div>';
     }
     if (o.kod) {
       if (o.kodText) html += '<p style="margin-top:14px">' + o.kodText + '</p>';
@@ -547,6 +572,7 @@
   const emailOk = (v) => /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v);
   let mujEmail = ''; try { mujEmail = localStorage.getItem(E_KEY) || ''; } catch (e) {}
   function zaloguj(akce, den) {
+    gaEvent('vesnicka_' + akce, den ? { den: +den } : {});   // no e-mail ever goes to GA
     if (!LOG_URL || !mujEmail) return;
     const data = JSON.stringify({ email: mujEmail, akce, den: den || '', cas: new Date().toISOString() });
     try { if (!(navigator.sendBeacon && navigator.sendBeacon(LOG_URL, data))) fetch(LOG_URL, { method: 'POST', mode: 'no-cors', body: data }); } catch (e) {}
@@ -606,6 +632,35 @@
   knihovna.addEventListener('click', (e) => { e.stopPropagation(); if (e.target === knihovna) knihovna.hidden = true; });
   knihovna.addEventListener('pointerdown', (e) => e.stopPropagation());
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !knihovna.hidden) { knihovna.hidden = true; e.stopPropagation(); } }, true);
+
+
+  // GA4: downloads of story PDFs and clicks through to the e-shop
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    const href = a.getAttribute('href') || '';
+    const m = href.match(/pribeh_(\d+)\.pdf/);
+    if (m) gaEvent('vesnicka_pohadka_stazeni', { den: +m[1], odkud: a.closest('#knihovna') ? 'knihovna' : 'okynko' });
+    else if (/promaledobrodruhy\.cz/.test(href)) gaEvent('vesnicka_proklik_eshop', { cil: href.replace(/^https?:\/\/[^/]+/, '').split('?')[0] });
+  }, true);
+
+
+
+  // the "Znovu" (reset) button is only for testing: shown with ?test=skritek
+  if (new URLSearchParams(location.search).get('test') !== 'skritek') { const r = $('reset'); if (r) r.hidden = true; }
+
+  // ---------------- cookie bar ----------------
+  (() => {
+    const bar = $('cookies');
+    if (souhlasCookies !== 'ano' && souhlasCookies !== 'ne') bar.hidden = false;
+    const vyber = (v) => {
+      try { localStorage.setItem('pmd-cookies', v); } catch (e) {}
+      if (v === 'ano') gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
+      bar.hidden = true;
+    };
+    $('cAno').addEventListener('click', (e) => { e.stopPropagation(); vyber('ano'); });
+    $('cNe').addEventListener('click', (e) => { e.stopPropagation(); vyber('ne'); });
+    ['pointerdown', 'click', 'keydown'].forEach(t => bar.addEventListener(t, (e) => e.stopPropagation()));
+  })();
 
   // ---------------- background music (original composition, loops; starts after the first click/tap/key) ----------------
   const hudba = new Audio('hudba.mp3'); hudba.loop = true; hudba.volume = 0.35; hudba.preload = 'none';
@@ -766,7 +821,7 @@
     hvezdaStrom.classList.add('na-miste');
     const done = () => {
       hvezdaStrom.classList.add('sviti');
-      sparkles({ cx: 2068, cy: 368 });
+      sparkles({ cx: 2068, cy: 368 }); gaEvent('vesnicka_hvezda');
       try { localStorage.setItem(H_KEY, '1'); } catch (e) {}
       say('Hvězda svítí!'); toast('Hvězda je zpátky na stromečku. Veselé Vánoce!');
     };
