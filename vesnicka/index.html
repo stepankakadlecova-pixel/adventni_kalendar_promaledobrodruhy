@@ -624,14 +624,30 @@
     mujEmail = v; try { localStorage.setItem(E_KEY, v); } catch (err) {}
     zaloguj('registrace');
     brana.hidden = true;
-    if ($('bPripom').checked) { otevriPripominku(); predvyplnEcomail(v); }
+    if ($('bPripom').checked) { zaloguj('chcepripominku'); prihlasPripominkuTise(v); }
     else toast('Vítej! Klikni kamkoli a skřítek vyrazí');
   });
-  function predvyplnEcomail(v) {
-    let n = 0; const t = setInterval(() => {
-      const i = document.querySelector('#f-' + ECM_ID + ' input[type=email], #f-' + ECM_ID + ' input[name=email]');
-      if (i) { i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); clearInterval(t); }
-      if (++n > 40) clearInterval(t);
+  // one step only: the Ecomail form is filled and sent in the background (no second pop-up).
+  // If it cannot be sent automatically within 10 s, the form opens pre-filled as a fallback.
+  function prihlasPripominkuTise(v) {
+    nactiEcomail();
+    const box = $('f-' + ECM_ID);
+    let n = 0, hotovo = false;
+    const t = setInterval(() => {
+      n++;
+      const f = box.querySelector('form') || box;
+      const mail = f.querySelector('input[type=email], input[name=email], input[name*="mail" i]');
+      const btn = f.querySelector('button[type=submit], input[type=submit], button:not([type]), button');
+      if (mail && btn && !hotovo) {
+        hotovo = true; clearInterval(t);
+        const nastav = (el, val) => { const d = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), 'value'); d && d.set ? d.set.call(el, val) : (el.value = val); el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
+        nastav(mail, v);
+        f.querySelectorAll('input[type=checkbox]').forEach(ch => { if (!ch.checked) ch.click(); });
+        setTimeout(() => btn.click(), 300);
+        toast('Hotovo! Připomínka v 18:00 je zapnutá 🔔');
+        setTimeout(() => { if (!/Hotovo|zapnutou/i.test(box.textContent || '')) { otevriPripominku(); } }, 6000);
+      }
+      if (n > 40 && !hotovo) { clearInterval(t); otevriPripominku(); }
     }, 250);
   }
 
