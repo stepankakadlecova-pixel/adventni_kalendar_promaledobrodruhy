@@ -771,6 +771,36 @@
   });
   // warm up the next few scenes in the background
 
+  // ---------------- UTM: every link to the e-shop gets tagged ----------------
+  const UTM_BASE = { utm_source: 'vesnicka', utm_medium: 'web', utm_campaign: 'adventni_vesnicka_2026' };
+  function utmMisto(a) {
+    if (a.closest('#mObsah')) { const m = ($('mStitek').textContent || '').match(/\d+/); return 'okynko_' + (m ? m[0] : ''); }
+    if (a.closest('#brana')) return 'brana';
+    if (a.closest('#cookies')) return 'cookies';
+    if (a.closest('#pripom')) return 'pripominka';
+    if (a.closest('#knihovna')) return 'pohadky';
+    return 'odkaz';
+  }
+  function pridejUtm(a) {
+    const href = a.getAttribute('href');
+    if (!href || !/^https?:\/\/([a-z0-9-]+\.)*promaledobrodruhy\.(cz|sk)\//i.test(href)) return;
+    try {
+      const u = new URL(href);
+      if (u.hostname.indexOf('vanoce.') === 0) return;            // links inside the village itself
+      if (u.searchParams.get('utm_source')) return;               // already tagged – keep as is
+      Object.keys(UTM_BASE).forEach(k => u.searchParams.set(k, UTM_BASE[k]));
+      u.searchParams.set('utm_content', utmMisto(a));
+      a.setAttribute('href', u.toString());
+    } catch (e) {}
+  }
+  document.querySelectorAll('a[href]').forEach(pridejUtm);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => {
+    if (n.nodeType !== 1) return;
+    if (n.matches && n.matches('a[href]')) pridejUtm(n);
+    if (n.querySelectorAll) n.querySelectorAll('a[href]').forEach(pridejUtm);
+  }))).observe(document.body, { childList: true, subtree: true });
+  ['pointerdown', 'click', 'auxclick'].forEach(t => document.addEventListener(t, (e) => { const a = e.target.closest && e.target.closest('a[href]'); if (a) pridejUtm(a); }, true));
+
   // ---------------- state ----------------
   let opened = new Set(), at = 0; // at = house index the skritek stands at (0 = gate)
   try { const st = JSON.parse(localStorage.getItem(STORE) || '{}'); (st.opened || []).forEach(n => opened.add(n)); at = st.at || 0; } catch (e) {}
