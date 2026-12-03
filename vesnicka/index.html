@@ -143,6 +143,9 @@
 
   /* reward card */
   .okno.open:not(.past){cursor:zoom-in}
+  .karta.minule .obr{display:none}
+  .karta .scena-velka{display:block;width:100%;max-height:52vh;object-fit:contain;margin:6px auto 10px;border-radius:14px;background:#FFF4E8}
+  .karta .minule-pozn{font-size:14px;opacity:.8;text-align:center}
   .okno.cerstve .ram{animation:glow 1.6s ease-in-out infinite}
   @keyframes glow{0%,100%{box-shadow:0 0 22px 8px rgba(255,214,77,.5)}50%{box-shadow:0 0 34px 16px rgba(255,170,40,.85)}}
   .modal{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(59,47,42,.55)}
@@ -497,6 +500,18 @@
   function showReward(h) {
     const o = ODMENY[h.day] || {}; const typ = o.typ || 'body';
     h.el.classList.remove('cerstve');
+    // a window from an earlier day: only its picture, the benefit has expired
+    const minule = h.day < dnesniDen();
+    karta.classList.toggle('minule', minule);
+    if (minule) {
+      $('mIkona').innerHTML = '';
+      $('mStitek').textContent = 'OKÝNKO ' + h.day + ' · ' + h.day + '. 12.';
+      $('mNadpis').textContent = h.name;
+      $('mObsah').innerHTML = '<img class="scena-velka" src="scena_' + String(h.day).padStart(2, '0') + '.webp" alt="' + h.name + '">' +
+        '<p class="minule-pozn">Výhoda z tohoto okýnka už vypršela. Pohádku si můžete kdykoli stáhnout v 📖 Pohádkách.</p>';
+      lastFocus = document.activeElement; modal.hidden = false; $('mZavrit').focus();
+      return;
+    }
     $('mIkona').innerHTML = IKONY[typ] || IKONY.body;
     $('mStitek').textContent = 'OKÝNKO ' + h.day + ' · ' + (STITKY[typ] || '');
     $('mNadpis').textContent = o.nadpis || h.name;
