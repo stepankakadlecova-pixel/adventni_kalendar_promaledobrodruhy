@@ -205,6 +205,43 @@
     .chip{font-size:13px;padding:5px 10px}
     .btn{min-height:36px;font-size:13px;padding:0 10px}
   }
+
+  /* ---- po adventu: odpočet, kvíz, výzva ke hvězdě, zavřená vesnička ---- */
+  .odpocet{position:fixed;left:50%;top:max(62px, calc(env(safe-area-inset-top) + 56px));transform:translateX(-50%);z-index:9;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:6px 14px;font:800 14px Nunito,sans-serif;box-shadow:3px 3px 0 var(--ink);white-space:nowrap;pointer-events:none}
+  .odpocet b{color:#FF7A1A;font-variant-numeric:tabular-nums}
+  .scena-velka{display:block;width:100%;max-width:300px;margin:0 auto 12px;border-radius:14px;border:3px solid var(--ink)}
+  .kviz{margin-top:16px;padding:14px;border:3px solid var(--ink);border-radius:16px;background:#FFF6E0;text-align:left}
+  .kviz h3{margin:0 0 4px;font-size:16px}
+  .kviz .q{font-weight:800;margin:6px 0 10px}
+  .kviz .moznosti{display:grid;gap:8px}
+  .kviz .moznosti button{display:flex;gap:10px;align-items:center;text-align:left;min-height:44px;padding:8px 12px;background:#fff;border:3px solid var(--ink);border-radius:12px;font:700 15px Nunito,sans-serif;color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+  .kviz .moznosti button b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#FFE680;border:2px solid var(--ink)}
+  .kviz .moznosti button:disabled{cursor:default;opacity:.55;box-shadow:none}
+  .kviz .moznosti button.spravne{opacity:1;background:#DFF3D6}
+  .kviz .moznosti button.spatne{opacity:1;background:#FBDAD6}
+  .kviz .vysl{margin:10px 0 0;font-weight:800}
+  .kviz .stav{margin:8px 0 0;font-size:13px}
+  .vyzva-hvezda{position:fixed;left:50%;bottom:max(18px, env(safe-area-inset-bottom));transform:translateX(-50%);z-index:12;width:min(440px,calc(100vw - 24px));background:#fff;border:4px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 #FF7A1A;padding:16px 18px;text-align:center}
+  .vyzva-hvezda h2{margin:0 0 6px;font-size:24px}
+  .vyzva-hvezda p{margin:0 0 12px}
+  .vyzva-hvezda .akce{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;background:var(--orange);border:3px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 var(--ink);font:800 17px Nunito,sans-serif;color:#000;cursor:pointer;animation:pulz 1.4s ease-in-out infinite}
+  @keyframes pulz{50%{transform:scale(1.06)}}
+  .hvezda-strom.ceka{opacity:.9;animation:ceka 1.6s ease-in-out infinite}
+  .hvezda-strom.ceka .telo{filter:grayscale(1) opacity(.55)}
+  @keyframes ceka{50%{transform:scale(1.25)}}
+  .spi{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:linear-gradient(#DCEEF7,#fff 70%);padding:24px;text-align:center}
+  .spi .obsah{display:grid;justify-items:center;gap:6px}
+  .spi .bub{position:relative;max-width:340px;background:#fff;border:4px solid var(--ink);border-radius:22px;padding:16px 20px;font:800 19px/1.35 Nunito,sans-serif;box-shadow:5px 5px 0 var(--ink)}
+  .spi .bub::after{content:"";position:absolute;left:50%;bottom:-18px;margin-left:-12px;border:12px solid transparent;border-top-color:var(--ink)}
+  .spi img.sk{width:160px;height:auto;margin-top:18px;animation:dych 3s ease-in-out infinite}
+  .spi img.logo{width:150px;margin-top:20px;border-radius:10px}
+  @keyframes dych{50%{transform:translateY(-6px)}}
+  #karta .obr{display:none}
+  @media (max-width:600px){#reset .dl{display:none}.odpocet{font-size:12px;padding:5px 10px;left:12px;transform:none;top:max(76px, calc(env(safe-area-inset-top) + 66px))}.odpocet .dl{display:none}}
+  @media (min-width:601px){.odpocet .kr{display:none}}
+  .spi[hidden],.odpocet[hidden],.vyzva-hvezda[hidden]{display:none}
+  body.zavreno>*:not(.spi){display:none!important}
+  @media (prefers-reduced-motion: reduce){.vyzva-hvezda .akce,.hvezda-strom.ceka,.spi img.sk{animation:none}}
 </style>
 <!-- Google Tag Manager (stejný kontejner jako e-shop: GTM-MNNBMG) -->
 <script>
@@ -224,7 +261,7 @@
 <body>
 <div class="uvod" id="uvod" role="status" aria-live="polite">
   <div class="postava">
-    <div class="rec">Taky se tak těšíte na Vánoce jako já?</div>
+    <div class="rec">Vydáme se spolu po stopách zmizelé hvězdy?</div>
     <img class="sk" src="sk_r0.webp" alt="Skřítek dobrodruh">
   </div>
   <div class="nacitani"><span class="vlocky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3" fill="none" stroke="#7FB8D6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3" fill="none" stroke="#7FB8D6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3" fill="none" stroke="#7FB8D6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Chystám vesničku…</div>
@@ -255,8 +292,8 @@
     <span class="chip" id="pocet">0 / 24</span>
     <button class="btn zvuk" id="zvuk" type="button" aria-pressed="false" aria-label="Hudba: vypnutá"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9 H8 L13 5 V19 L8 15 H4 Z" fill="#000"/><path class="vlny" d="M16 9 q2.5 3 0 6 M18.5 6.5 q5 5.5 0 11" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round"/><path class="krizek" d="M16 9 L21 15 M21 9 L16 15" stroke="#000" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     <button class="btn" id="knihaBtn" type="button" aria-label="Všechny díly pohádky ke stažení">📖 Pohádky</button>
-    <button class="btn" id="zvonekBtn" type="button" aria-label="Nastavit připomínku e-mailem">🔔 Připomínka</button>
-    <button class="btn" id="reset" type="button">Znovu</button>
+    
+    <button class="btn" id="reset" type="button" aria-label="Znovu od začátku">↺ Znovu<span class="dl"> od začátku</span></button>
   </div>
 </div>
 <div class="navhint" id="navhint">
@@ -271,12 +308,12 @@
   <div class="karta" role="dialog" aria-modal="true" aria-labelledby="bNadpis">
     <img class="sk-mini" src="sk_r0.webp" alt="">
     <h2 id="bNadpis">Vítej v Adventní vesničce!</h2>
-    <p>Zadej svůj e-mail a skřítek tě pustí dál. Pod tímhle e-mailem ti budeme připisovat body a losy do losování o 3 poukazy po 2 000 Kč. Příště už ho zadávat nemusíš.</p>
+    <p>Zadej svůj e-mail a skřítek tě pustí dál. V každém okýnku čeká díl detektivky a otázka. Když na všech 24 odpovíš správně za jednu cestu, připíšeme ti pod tímhle e-mailem 200 bodů. Příště už ho zadávat nemusíš.</p>
     <form id="bForm" novalidate>
       <label for="bEmail"><strong>Tvůj e-mail</strong></label>
       <input type="email" id="bEmail" autocomplete="email" required placeholder="např. jana@email.cz">
-      <label class="ch"><input type="checkbox" id="bSouhlas"> <span>Souhlasím se zpracováním e-mailu pro účely Adventní vesničky (připsání bodů a losování). <a href="https://www.promaledobrodruhy.cz/souhlas-se-zpracovanim-osobnich-udaju/" target="_blank" rel="noopener">Zpracování osobních údajů</a></span></label>
-      <label class="ch"><input type="checkbox" id="bPripom"> <span>Chci každý den v 18:00 připomínku nového okýnka a novinky Pro malé dobrodruhy <em>(nepovinné)</em></span></label>
+      <label class="ch"><input type="checkbox" id="bSouhlas"> <span>Souhlasím se zpracováním e-mailu pro účely Adventní vesničky (připsání bodů). <a href="https://www.promaledobrodruhy.cz/souhlas-se-zpracovanim-osobnich-udaju/" target="_blank" rel="noopener">Zpracování osobních údajů</a></span></label>
+      <label class="ch" style="display:none"><input type="checkbox" id="bPripom"> <span>Chci každý den v 18:00 připomínku nového okýnka a novinky Pro malé dobrodruhy <em>(nepovinné)</em></span></label>
       <p class="chyba" id="bChyba" aria-live="polite"></p>
       <button class="akce" type="submit">Vstoupit do vesničky</button>
     </form>
@@ -286,7 +323,7 @@
   <div class="karta" role="dialog" aria-modal="true" aria-labelledby="kNadpis">
     <button class="zavrit" id="kZavrit" type="button" aria-label="Zavřít"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" stroke="#000" stroke-width="3.5" stroke-linecap="round"/></svg></button>
     <h2 id="kNadpis">Detektivka na dobrou noc</h2>
-    <p>Malý dobrodruh a tajemství zmizelé vánoční hvězdy. Každý den přibude nový díl a k němu omalovánka k vybarvení. Když jste nějaký večer zmeškali, stáhněte si ho tady.</p>
+    <p>Malý dobrodruh a tajemství zmizelé vánoční hvězdy. Všech 24 dílů s omalovánkou k vybarvení si můžete kdykoli stáhnout tady.</p>
     <ol id="kSeznam"></ol>
   </div>
 </div>
@@ -306,10 +343,23 @@
     <span class="stitek" id="mStitek"></span>
     <h2 id="mNadpis"></h2>
     <div id="mObsah"></div>
-    <p class="los">Každé otevřené okýnko = 1 los do losování o 3 poukazy po 2 000 Kč</p>
+    <p class="los">Odpovězte správně na všech 24 otázek za jednu cestu vesničkou a připíšeme vám 200 bodů ⭐</p>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="odpocet" id="odpocet" hidden><span class="dl">Vesnička je otevřená ještě </span><span class="kr">Otevřeno ještě </span><b id="odpocetCas"></b></div>
+<div class="vyzva-hvezda" id="vyzvaHvezda" hidden role="dialog" aria-labelledby="vhNadpis">
+  <h2 id="vhNadpis">⭐ Poslední úkol!</h2>
+  <p>Hvězda je zase celá a svítí. Dojděte se skřítkem k velkému vánočnímu stromu a vraťte ji na špičku!</p>
+  <button class="akce" type="button" id="vhBtn">Vrátit hvězdu na strom</button>
+</div>
+<div class="spi" id="spi" hidden>
+  <div class="obsah">
+    <div class="bub">Vesnička teď spí pod sněhem. 💤<br>Znovu se otevře <strong>1. prosince 2027</strong>. Těším se na vás!</div>
+    <img class="sk" src="sk_r0.webp" alt="Skřítek dobrodruh">
+    <a href="https://www.promaledobrodruhy.cz/?utm_source=vesnicka&utm_medium=web&utm_campaign=adventni_vesnicka_2026&utm_content=zavreno"><img class="logo" src="logo.jpg" alt="Pro malé dobrodruhy – e-shop"></a>
+  </div>
+</div>
 
 <script>
 (() => {
@@ -322,7 +372,7 @@
   const SPEED = 230;            // illustration px per second
   const STEP = 15;              // footprint spacing
   const STAND = 64;             // skritek stops this far beside the window
-  const STORE = 'pmd-vesnicka-v3';
+  const STORE = 'pmd-vesnicka-po-adventu';
   // window scenes we have so far (scena_NN.webp): template + image size
   const SCENES = {"1": ["okno"], "2": ["vlastni", 545, 586, 108.5, 325.5, 78.5], "3": ["vlastni", 545, 596, 102.9, 335.5, 67.2], "4": ["okno"], "5": ["okno"], "6": ["vlastni", 545, 578, 139.1, 301.6, 103.9], "7": ["vlastni", 545, 556, 99.7, 308.2, 73.4], "8": ["vlastni", 545, 586, 102.5, 332.4, 69.0], "9": ["vlastni", 545, 585, 103.5, 330.9, 69.4], "10": ["vlastni", 545, 553, 112.4, 316.6, 81.2], "11": ["vlastni", 545, 711, 108.9, 311.7, 103.6], "12": ["vlastni", 545, 705, 108.9, 308.8, 104.3], "13": ["okno"], "14": ["domek", 292, 426], "15": ["domek", 293, 388], "16": ["domek", 294, 431], "17": ["vlastni", 545, 704, 109.7, 326.6, 100.8], "18": ["domek", 300, 410], "19": ["domek", 305, 392], "20": ["domek", 293, 409], "21": ["domek", 509, 651], "22": ["vlastni", 545, 583, 102.7, 329.9, 69.9], "23": ["domek", 543, 656], "24": ["vlastni", 520, 553, 95, 330, 73]};
 
@@ -513,61 +563,72 @@
     return doZdvoj + potom;
   }
   function losyText(n) { return n + ' ' + (n === 1 ? 'los' : (n >= 2 && n <= 4 ? 'losy' : 'losů')); }
+  // ---------------- after advent: picture, chapter to download and a question about it ----------------
+  const KVIZ = [
+    ['Co našel Malý dobrodruh mezi jehličím pod vánočním smrkem?', ['Zlatou rolničku', 'Tenoučkou stříbrnou nitku', 'Červenou šálu', 'Lískový oříšek'], 1],
+    ['Co schovávala veverka Zrzečka za zády?', ['Zlatou rolničku', 'Vánoční hvězdu', 'Mapu lesa', 'Lucerničku'], 0],
+    ['Komu podle malých stop s tenkou čárkou mohly stopy patřit?', ['Medvědovi', 'Zajíci', 'Myšce, která táhla ocásek', 'Datlovi'], 2],
+    ['Co v noci zahlédla sova Hedvika?', ['Padající hvězdu na obloze', 'Zlaté světlo, které se pohybovalo těsně nad zemí', 'Lišku s hvězdou v tlamě', 'Nic, celou noc spala'], 1],
+    ['Proč si Malý dobrodruh myslel, že červená nitka patří někomu malému?', ['Byla moc krátká', 'Visela velmi nízko nad zemí', 'Řekl mu to zajíc Ušák', 'Byla úplně tenoučká'], 1],
+    ['Komu patřily větší stopy, které vedly k vánočnímu stromu?', ['Medvědovi', 'Zajíci Ušákovi', 'Lišákovi Ryšavcovi', 'Sově Hedvice'], 2],
+    ['Které místo bylo na nalezené mapě zakroužkované červeně?', ['Lesní potok', 'Starý dub', 'Tři smrky', 'Vánoční strom'], 1],
+    ['Kdo klepal ve starém dubu?', ['Ježek', 'Bobr', 'Veverka Zrzečka', 'Datel'], 3],
+    ['Co leželo na větvi u starého dubu srovnané do řady?', ['Tři šišky', 'Tři lískové oříšky', 'Tři kamínky', 'Tři rolničky'], 1],
+    ['Z čeho byla vyrobená maličká lucernička?', ['Ze šišky', 'Z ledu', 'Z ořechové skořápky', 'Z listu'], 2],
+    ['Co měla myška Rozárka kolem krku?', ['Červenou šálu', 'Zelenou šálu', 'Modrou šálu', 'Zlatý řetízek'], 0],
+    ['Proč si Rozárka vánoční hvězdu půjčila?', ['Chtěla si ji pověsit doma', 'Potřebovala posvítit kamarádovi, který byl v nesnázích', 'Chtěla si s ní hrát', 'Chtěla ji vyměnit za oříšky'], 1],
+    ['Komu Rozárka během bouře pomáhala?', ['Bobrovi Emilovi', 'Zajíci Ušákovi', 'Ježkovi Bodlinkovi', 'Sově Hedvice'], 2],
+    ['Co vytáhl Malý dobrodruh zpod sněhu místo hvězdy?', ['Stříbrnou smyčku s ulomeným očkem', 'Zlatou rolničku', 'Lucerničku', 'Červenou nitku'], 0],
+    ['Koho potkali u potoka, když se ozvalo zapraskání?', ['Datla', 'Bobra Emila', 'Ježka Bodlinku', 'Medvěda'], 1],
+    ['Co našla straka Agáta tam, kde nechala hvězdu?', ['Zlatý úlomek', 'Červenou nitku', 'Chomáček bílé srsti', 'Pírko'], 2],
+    ['Kdo schoval hvězdu pod převislou skálu?', ['Straka Agáta', 'Hranostaj Hubert', 'Lišák Ryšavec', 'Zajíc Ušák'], 1],
+    ['Kdo pomohl odstranit velikou větev před skálou?', ['Bobr Emil', 'Sova Hedvika', 'Datel', 'Jezevec'], 0],
+    ['Kdo kdysi vánoční hvězdu vyrobil?', ['Sova Hedvika', 'Bobr Emil', 'Starý jezevec řezbář', 'Malý dobrodruh'], 2],
+    ['Z čeho se rodí tři kouzelné plamínky?', ['Ze dřeva, sněhu a ohně', 'Z odvahy, laskavosti a přátelství', 'Ze tří svíček', 'Z hvězd na obloze'], 1],
+    ['Komu patřil první plamínek, plamínek odvahy?', ['Veverce Zrzečce', 'Hranostaji Hubertovi', 'Myšce Rozárce', 'Jezevci'], 2],
+    ['Co nesla zvířátka, když se rozzářil plamínek laskavosti?', ['Dárky pro Malého dobrodruha', 'Listí a větvičky na opravu Bodlinkova domečku', 'Vánoční ozdoby', 'Jídlo pro sovu'], 1],
+    ['Kdy se rozzářil třetí plamínek?', ['Když našli hvězdu pod skálou', 'Když jezevec přilepil ulomený cíp', 'Když zvířátka společně dostavěla Bodlinkův domeček', 'Na Štědrý večer'], 2],
+    ['Kdo nakonec vynesl hvězdu na vrchol vánočního stromu?', ['Malý dobrodruh', 'Myška Rozárka', 'Straka Agáta', 'Sova Hedvika'], 3],
+  ];
+  const K_KEY = 'pmd-kviz-po-adventu', K200_KEY = 'pmd-kviz-200';
+  let odpovedi = {}; try { odpovedi = JSON.parse(localStorage.getItem(K_KEY) || '{}'); } catch (e) {}
+  const ulozOdpovedi = () => { try { localStorage.setItem(K_KEY, JSON.stringify(odpovedi)); } catch (e) {} };
+  const pocetSpravne = () => Object.keys(odpovedi).filter(d => KVIZ[d - 1] && odpovedi[d] === KVIZ[d - 1][2]).length;
+  const pocetOdpovedi = () => Object.keys(odpovedi).filter(d => KVIZ[d - 1]).length;
+  const PISMENA = ['A', 'B', 'C', 'D'];
+  function kvizHtml(den) {
+    const [q, moz, ok] = KVIZ[den - 1];
+    const a = odpovedi[den], hotovo = a !== undefined;
+    let html = '<div class="kviz" id="kviz" data-den="' + den + '"><h3>🔎 Otázka pro malé detektivy</h3><p class="q">' + q + '</p><div class="moznosti">' +
+      moz.map((t, i) => '<button type="button" data-odp="' + i + '"' + (hotovo ? ' disabled class="' + (i === ok ? 'spravne' : (i === a ? 'spatne' : '')) + '"' : '') + '><b>' + PISMENA[i] + '</b><span>' + t + '</span></button>').join('') + '</div>';
+    if (hotovo) html += '<p class="vysl">' + (a === ok ? '✅ Správně! Výborná detektivní práce.' : '❌ Tentokrát ne. Správně je ' + PISMENA[ok] + '.') + '</p>';
+    else html += '<p class="stav">Odpověď platí napoprvé, tak si ji dobře rozmyslete.</p>';
+    const n = pocetOdpovedi(), sp = pocetSpravne();
+    if (n === 24) html += '<p class="vysl">' + (sp === 24
+      ? '🎉 Všech 24 otázek správně! Připíšeme vám 200 bodů do věrnostního programu, pokud jste v e-shopu registrovaní pod stejným e-mailem.'
+      : 'Celkem ' + sp + ' z 24 správně. Pro 200 bodů je potřeba mít správně všechny. Zkuste to znovu tlačítkem ↺ Znovu od začátku.') + '</p>';
+    else html += '<p class="stav">Na cestě vesničkou máte zatím ' + sp + ' z ' + n + ' správně. Za všech 24 správných odpovědí připíšeme 200 bodů.</p>';
+    return html + '</div>';
+  }
+  function zkontrolujKviz() {
+    if (pocetOdpovedi() !== 24 || pocetSpravne() !== 24) return;
+    let uz = false; try { uz = localStorage.getItem(K200_KEY) === mujEmail; } catch (e) {}
+    if (uz) return;
+    zaloguj('kviz200', 24);
+    try { localStorage.setItem(K200_KEY, mujEmail); } catch (e) {}
+  }
   function showReward(h) {
-    const o = ODMENY[h.day] || {}; const typ = o.typ || 'body';
     h.el.classList.remove('cerstve');
-    // a window from an earlier day: only its picture, the benefit has expired
-    const minule = h.day < dnesniDen();
-    karta.classList.toggle('minule', minule);
-    if (minule) {
-      $('mIkona').innerHTML = '';
-      $('mStitek').textContent = 'OKÝNKO ' + h.day + ' · ' + h.day + '. 12.';
-      $('mNadpis').textContent = h.name;
-      $('mObsah').innerHTML = '<img class="scena-velka" src="scena_' + String(h.day).padStart(2, '0') + '.webp" alt="' + h.name + '">' +
-        '<p class="minule-pozn">Výhoda z tohoto okýnka už vypršela. Pohádku si můžete kdykoli stáhnout v 📖 Pohádkách.</p>';
-      lastFocus = document.activeElement; modal.hidden = false; $('mZavrit').focus();
-      return;
-    }
-    $('mIkona').innerHTML = IKONY[typ] || IKONY.body;
-    $('mStitek').textContent = 'OKÝNKO ' + h.day + ' · ' + (STITKY[typ] || '');
-    $('mNadpis').textContent = o.nadpis || h.name;
-    let html = '<p>' + (o.text || '') + '</p>';
-    if (TLACITKA[typ]) html += o.soubor
-      ? '<a class="akce" href="' + o.soubor + '" target="_blank" rel="noopener" download>' + svgDown + TLACITKA[typ] + '</a>' + (typ === 'omalovanka' ? '<p style="margin-top:12px;font-size:14px;font-weight:700">Vytiskni na A4 a vezmi pastelky!</p>' : '')
-      : '<button class="akce" type="button" data-akce="stahnout">' + svgDown + TLACITKA[typ] + '</button>';
-    if (typ === 'body') html += '<p><strong>V dohledné době vám připíšeme ' + o.body.toLocaleString('cs-CZ') + ' bodů.</strong> Body dostanete, jen pokud jste v e-shopu registrovaní pod stejným e-mailem.</p><a class="reg" href="https://www.promaledobrodruhy.cz/registrace/?utm_source=vesnicka&utm_medium=web&utm_campaign=adventni_vesnicka_2026&utm_content=registrace">Ještě nemám účet, chci se registrovat</a>';
-    if (typ === 'vyzva') html += '<p><strong>Body vám připíšeme v dohledné době</strong>, pokud jste v e-shopu registrovaní pod stejným e-mailem.</p>';
-    if (typ === 'hra') html += '<button class="akce" type="button" data-akce="hra">' + svgPlay + 'Hrát hru</button>';
-    if (o.bonus) html += '<p style="margin-top:14px"><a class="reg" href="' + o.bonus + '" target="_blank" rel="noopener" download>Bonus: omalovánka k vytisknutí</a></p>';
-    if (h.day === 24 && !hvezdaStrom.classList.contains('na-miste')) html += '<div class="kapitola"><strong>⭐ Poslední úkol:</strong> dojdi se skřítkem až k vánočnímu stromečku a vrať hvězdu na její místo!</div>';
-    if (typ === 'los') html += '<div class="losbox"><strong>Máte v osudí ' + losyText(pocetLosu()) + '.</strong><br>Losujeme v neděli 27. 12. tři výherce poukazů po 2 000 Kč.</div>';
-    if (o.losovani) {
-      const n = pocetLosu();
-      html += '<div class="losbox"><strong>🎟️ Losování o 3 poukazy po 2 000 Kč</strong><br>V osudí máte <strong>' + losyText(n) + '</strong>. Losujeme v neděli 27. 12. tři výherce, každý může vyhrát jen jednou. Výhercům napíšeme e-mailem 27. 12. a výsledek oznámíme na našem Instagramu. Držíme palce!' +
-        '<br><small>Počítáme okýnka otevřená v tomto zařízení. Pokud jste vesničku otevírali i jinde, v losování máte samozřejmě všechny losy.</small></div>';
-    }
-    if (o.seznam) {
-      let hotovo = []; try { hotovo = JSON.parse(localStorage.getItem('pmd-checklist-' + h.day) || '[]'); } catch (e) {}
-      html += '<ul class="checklist" data-den="' + h.day + '">' + o.seznam.map((it, i) =>
-        '<li><label><input type="checkbox" data-i="' + i + '"' + (hotovo.includes(i) ? ' checked' : '') + '><span>' + it[0] + '</span></label>' +
-        '<a href="' + it[1] + '" target="_blank" rel="noopener">vybrat ›</a></li>').join('') + '</ul>' +
-        '<p class="checklist-stav" id="mStav"></p>';
-    }
-    if (o.kod) {
-      if (o.kodText) html += '<p style="margin-top:14px">' + o.kodText + '</p>';
-      html += '<div class="kod"><span id="mKod">' + o.kod + '</span><button type="button" data-akce="kopirovat">Kopírovat</button></div><div class="platnost">Platí do dnešní půlnoci</div>';
-    }
-    if (o.kapitola) {
-      const soubor = 'pribeh_' + String(h.day).padStart(2, '0') + '.pdf';
-      if (typ !== 'pribeh') html += '<div class="kapitola"><strong>Detektivka pokračuje:</strong> ' + h.day + '. díl ke stažení na A4</div>';
-      html += '<a class="akce" href="' + soubor + '" target="_blank" rel="noopener" download>' + svgDown + 'Stáhnout ' + h.day + '. díl (A4)</a>';
-      html += '<p class="omal">🖍️ <strong>Součástí pohádky je i omalovánka.</strong> Po přečtení si obrázek můžete společně vybarvit.</p>';
-      const mk = MRKNI[h.day - 1];
-      if (mk) html += '<a class="mrkni" href="' + mk[1] + '?utm_source=vesnicka&utm_medium=web&utm_campaign=adventni_vesnicka_2026&utm_content=okynko_' + h.day + '" target="_blank" rel="noopener">👀 Mrknout na: <strong>' + mk[0] + '</strong></a>';
-    }
-    if (!maPripominku()) html += '<button class="zvonek" type="button" data-akce="pripominka">🔔 Připomeň mi zítřejší okýnko</button>';
+    const d2 = String(h.day).padStart(2, '0');
+    $('mIkona').innerHTML = '';
+    $('mStitek').textContent = 'OKÝNKO ' + h.day + ' · DETEKTIVKA';
+    $('mNadpis').textContent = h.day + '. díl: ' + (DILY[h.day - 1] || h.name);
+    let html = '<img class="scena-velka" src="scena_' + d2 + '.webp" alt="' + h.name + '">';
+    html += '<a class="akce" href="pribeh_' + d2 + '.pdf" target="_blank" rel="noopener" download>' + svgDown + 'Stáhnout ' + h.day + '. díl (A4)</a>';
+    html += '<p class="omal">🖍️ <strong>Součástí pohádky je i omalovánka.</strong> Po přečtení si obrázek můžete společně vybarvit.</p>';
+    html += kvizHtml(h.day);
+    if (h.day === 24 && !hvezdaStrom.classList.contains('na-miste')) html += '<div class="kapitola"><strong>⭐ Poslední úkol:</strong> zavřete okýnko a dojděte se skřítkem k vánočnímu stromečku. Vraťte hvězdu na její místo!</div>';
     $('mObsah').innerHTML = html;
-    stavChecklistu();
     lastFocus = document.activeElement;
     modal.hidden = false;
     $('mZavrit').focus();
@@ -580,7 +641,7 @@
   }
   const svgDown = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 V15 M7 10 L12 15 L17 10 M5 20 H19" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const svgPlay = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20 Z" fill="#000"/></svg>';
-  function closeReward() { if (modal.hidden) return; modal.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  function closeReward() { if (modal.hidden) return; modal.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); ukazVyzvuHvezdy(); }
   $('mZavrit').addEventListener('click', closeReward);
   modal.addEventListener('click', (e) => { if (e.target === modal) closeReward(); });
   function stavChecklistu() {
@@ -605,6 +666,15 @@
     if (a === 'stahnout') toast('Soubor ke stažení doplníme');
     if (a === 'hra') toast('Hru doplníme');
     if (a === 'pripominka') { closeReward(); otevriPripominku(); }
+  });
+  $('mObsah').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-odp]'); if (!b) return;
+    const box = b.closest('.kviz'), den = +box.dataset.den;
+    if (odpovedi[den] !== undefined) return;
+    odpovedi[den] = +b.dataset.odp; ulozOdpovedi();
+    box.outerHTML = kvizHtml(den);
+    zkontrolujKviz();
+    gaEvent('vesnicka_kviz', { den, spravne: odpovedi[den] === KVIZ[den - 1][2] ? 1 : 0 });
   });
   function selectKod() { try { const r = document.createRange(); r.selectNodeContents($('mKod')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch (e) {} }
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeReward(); }, true);
@@ -639,7 +709,7 @@
   }
   function otevriPripominku() { nactiEcomail(); pripom.hidden = false; $('pZavrit').focus(); }
   function zavriPripominku() { pripom.hidden = true; }
-  $('zvonekBtn').addEventListener('click', (e) => { e.stopPropagation(); otevriPripominku(); });
+  
   $('pZavrit').addEventListener('click', zavriPripominku);
   pripom.addEventListener('click', (e) => { e.stopPropagation(); if (e.target === pripom) zavriPripominku(); });
   pripom.addEventListener('pointerdown', (e) => e.stopPropagation());
@@ -709,10 +779,7 @@
   function dnesniDen() {
     const q = new URLSearchParams(location.search), t = q.get('den');   // ?den=5&test=skritek for testing
     if (t && /^\d+$/.test(t) && q.get('test') === 'skritek') return Math.min(24, +t);
-    const d = new Date();
-    if (d.getFullYear() > 2026 || (d.getFullYear() === 2026 && d.getMonth() === 11 && d.getDate() > 24)) return 24;
-    if (d.getFullYear() === 2026 && d.getMonth() === 11) return d.getDate();
-    return 0;
+    return 24;   // after advent every window can be opened, in order, any day
   }
   const knihovna = $('knihovna');
   function otevriKnihovnu() {
@@ -744,7 +811,7 @@
 
 
   // the "Znovu" (reset) button is only for testing: shown with ?test=skritek
-  if (new URLSearchParams(location.search).get('test') !== 'skritek') { const r = $('reset'); if (r) r.hidden = true; }
+
 
   // ---------------- cookie bar ----------------
   (() => {
@@ -879,7 +946,7 @@
 
   function markNext() {
     houses.forEach(h => h.el.classList.remove('next'));
-    const t = dnesniDen(); if (t >= 1 && !opened.has(t)) houses[t - 1].el.classList.add('next');
+    const t = dalsiOkno(); if (t) houses[t - 1].el.classList.add('next');
   }
 
   function walkTo(goal, onArrive) {
@@ -907,6 +974,7 @@
   // dal = how far the skritek has got (highest opened window). He may walk back to any of those houses,
   // but can never open a window that is not yet its turn.
   const dal = () => opened.size ? Math.max(...opened) : 0;
+  function dalsiOkno() { for (let d = 1; d <= 24; d++) if (!opened.has(d)) return d; return 0; }
   function arriveAt(i, ukazat) {
     at = i; save();
     const h = houses[i - 1];
@@ -916,12 +984,12 @@
       walking = false;
       const nove = !opened.has(h.day);
       if (nove) {
-        h.el.classList.add('open', 'cerstve'); opened.add(h.day); save(); zaloguj('okno', h.day); updateCount(); sparkles(h);
-        toast('Okýnko ' + h.day + ' je otevřené. Klepni na něj!');
+        h.el.classList.add('open'); opened.add(h.day); save(); zaloguj('cesta', h.day); updateCount(); sparkles(h);
       }
       markNext(); markPast(); sk.classList.add('idle');
-      if (ukazat && !nove) { say('Tady už jsme byli!'); showReward(h); return; }
-      say(h.el.classList.contains('cerstve') ? 'Klepni na okýnko!' : (opened.has(24) && !hvezdaStrom.classList.contains('na-miste') ? 'Ještě ke stromečku!' : (opened.has(dnesniDen()) ? 'Zítra jdeme dál!' : 'Klepni a jdeme dál!')));
+      if (nove) { say(h.day < 24 ? 'Klepni a jdeme dál!' : 'Ještě ke stromečku!'); setTimeout(() => showReward(h), reduceMotion ? 0 : 450); return; }
+      if (ukazat) { say('Tady už jsme byli!'); showReward(h); return; }
+      say(opened.has(24) && !hvezdaStrom.classList.contains('na-miste') ? 'Ještě ke stromečku!' : (dalsiOkno() ? 'Klepni a jdeme dál!' : 'Veselé Vánoce!'));
     }, reduceMotion ? 0 : 320);
   }
 
@@ -929,7 +997,7 @@
   function markPast() {
     // the day after a window was opened, its house shows what is happening inside
     const d = dnesniDen();
-    houses.forEach(h => { const past = opened.has(h.day) && h.day < d; h.el.classList.toggle('past', past); if (past) h.el.classList.remove('cerstve'); });
+    houses.forEach(h => { const past = opened.has(h.day); h.el.classList.toggle('past', past); if (past) h.el.classList.remove('cerstve'); });
   }
   function jdiK(i, ukazat) {
     if (walking) return;
@@ -939,13 +1007,21 @@
   }
 
   // ---------------- the Christmas star: missing all advent, on 24 Dec the skritek walks to the tree and puts it back ----------------
-  const H_KEY = 'pmd-hvezda';
+  const H_KEY = 'pmd-hvezda-po-adventu';
   const hvezdaStrom = $('hvezdaStrom');
   try { if (localStorage.getItem(H_KEY) && opened.has(24)) hvezdaStrom.classList.add('na-miste', 'sviti'); } catch (e) {}
+  function ukazVyzvuHvezdy() {
+    const ceka = opened.size === 24 && !hvezdaStrom.classList.contains('na-miste');
+    hvezdaStrom.classList.toggle('ceka', ceka);
+    $('vyzvaHvezda').hidden = !(ceka && modal.hidden);
+  }
+  $('vhBtn').addEventListener('click', (e) => { e.stopPropagation(); $('vyzvaHvezda').hidden = true; advance(); });
+  ['pointerdown', 'keydown'].forEach(t => $('vyzvaHvezda').addEventListener(t, (e) => e.stopPropagation()));
   function vratHvezdu() {
     if (hvezdaStrom.classList.contains('na-miste')) return false;
     const p = path.getPointAtLength(curLen);
     const sx = p.x - 2068, sy = (p.y - 70) - 368;
+    hvezdaStrom.classList.remove('ceka'); $('vyzvaHvezda').hidden = true;
     hvezdaStrom.classList.add('na-miste');
     const done = () => {
       hvezdaStrom.classList.add('sviti');
@@ -965,12 +1041,11 @@
 
   function advance() {
     if (walking) return;
-    const t = dnesniDen();
-    if (t < 1) { say('Už brzy!'); toast('Vesnička se otevře 1. prosince. Těšíme se!'); return; }
-    if (!opened.has(t)) { jdiK(t, false); return; }        // today's window (missed days stay closed)
-    if (t < 24) { say('Zítra jdeme dál!'); toast('Dnešní okýnko máš otevřené. Další se otevře zítra!'); return; }
+    const t = dalsiOkno();
+    if (t) { jdiK(t, false); return; }                     // the next window in order
     if (curLen < END_LEN - 1) {
       $('navhint').classList.add('hide');
+      $('vyzvaHvezda').hidden = true;
       walkTo(END_LEN, () => { walking = false; facing = 1; place(curLen); sk.classList.add('idle'); if (!vratHvezdu()) { say('Veselé Vánoce!'); toast('Celá vesnička je prošlá. Veselé Vánoce!'); } });
       return;
     }
@@ -993,11 +1068,10 @@
       jdiK(h.day, true);                       // walk back (or forward) to a house already visited
       return;
     }
-    const t = dnesniDen();
-    if (h.day === t) { jdiK(h.day, false); return; }      // today's window
+    const t = dalsiOkno();
+    if (h.day === t) { jdiK(h.day, false); return; }      // the next window in order
     h.el.classList.remove('nudge'); void h.el.offsetWidth; h.el.classList.add('nudge');
-    if (h.day > t) toast(t < 1 ? 'Vesnička se otevře 1. prosince!' : 'Okýnko ' + h.day + ' se otevře ' + h.day + '. prosince.');
-    else toast('Okýnko ' + h.day + ' už se nedá otevřít. Pohádku najdeš v 📖 Pohádky.');
+    toast('Detektivka jde popořadě. Teď je na řadě okýnko ' + t + '.');
   }
 
   function sparkles(h) {
@@ -1057,7 +1131,14 @@
     }
   }
 
-  $('reset').addEventListener('click', () => {
+  let resetPotvrd = 0; const RESET_HTML = $('reset').innerHTML;
+  $('reset').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const b = $('reset');
+    if (opened.size && Date.now() - resetPotvrd > 4000) { resetPotvrd = Date.now(); b.textContent = 'Opravdu znovu?'; setTimeout(() => { b.innerHTML = RESET_HTML; }, 4000); return; }
+    resetPotvrd = 0; b.innerHTML = RESET_HTML;
+    odpovedi = {}; ulozOdpovedi(); $('vyzvaHvezda').hidden = true; hvezdaStrom.classList.remove('ceka');
+    closeReward();
     cancelAnimationFrame(raf); walking = false;
     opened.clear(); at = 0; save(); updateCount();
     hvezdaStrom.classList.remove('na-miste', 'sviti'); try { localStorage.removeItem(H_KEY); } catch (e) {}
@@ -1069,8 +1150,24 @@
   });
 
   // ---------------- start ----------------
-  fit(); updateCount(); markNext(); markPast();
-  if (at > 0) { const h = houses[at - 1]; facing = h.cx < path.getPointAtLength(curLen).x ? -1 : 1; say(at >= 24 ? 'Ještě ke stromečku!' : 'Klepni a jdeme dál!'); }
+  // ---------------- open until 31 Dec 2026 midnight, then only the skritek until 1 Dec 2027 ----------------
+  const KONEC = new Date('2027-01-01T00:00:00+01:00').getTime(), ZNOVU = new Date('2027-12-01T00:00:00+01:00').getTime();
+  const qs = new URLSearchParams(location.search);
+  const ted = () => qs.get('test') === 'zavreno' ? KONEC + 1 : Date.now();
+  function zavri() { document.body.classList.add('zavreno'); $('spi').hidden = false; try { hudba.pause(); } catch (e) {} }
+  function tikej() {
+    const zbyva = KONEC - ted();
+    if (zbyva <= 0) { if (ted() < ZNOVU) zavri(); $('odpocet').hidden = true; return false; }
+    const s = Math.floor(zbyva / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+    const dny = d === 1 ? 'den' : (d >= 2 && d <= 4 ? 'dny' : 'dní');
+    $('odpocetCas').textContent = (d ? d + ' ' + dny + ' ' : '') + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0');
+    $('odpocet').hidden = false;
+    return true;
+  }
+  if (tikej()) { const iv = setInterval(() => { if (!tikej()) clearInterval(iv); }, 1000); }
+
+  fit(); updateCount(); markNext(); markPast(); ukazVyzvuHvezdy();
+  if (at > 0) { const h = houses[at - 1]; facing = h.cx < path.getPointAtLength(curLen).x ? -1 : 1; say(opened.size === 24 && !hvezdaStrom.classList.contains('na-miste') ? 'Ještě ke stromečku!' : (dalsiOkno() ? 'Klepni a jdeme dál!' : 'Veselé Vánoce!')); }
   place(curLen);
   scroller.scrollLeft = Math.max(0, path.getPointAtLength(curLen).x * scale - scroller.clientWidth / 2);
   initialLeft = scroller.scrollLeft;
